@@ -48,4 +48,6 @@ exclude:
   - Gemfile.lock
   - README.md
   - .gitignore
+  - .bundle/
+  - vendor/
   - scripts/
