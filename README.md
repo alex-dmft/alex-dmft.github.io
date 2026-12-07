@@ -1,4 +1,4 @@
-# alxdmft.github.io
+# alex-dmft.github.io
 
 Personal homepage built with plain Jekyll for GitHub Pages.
 

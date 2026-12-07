@@ -4,7 +4,7 @@ date: 2026-12-07
 venue: "In Progress"
 authors: "Alex Dimofte"
 summary: "A placeholder research entry showing how markdown files in research/ automatically populate the Research section and publish to /research/<researchname>/."
-code: "https://github.com/alxdmft"
+code: "https://github.com/AlexDimofte19"
 math: true
 ---
 

@@ -1,21 +1,21 @@
 # Site settings
 title: "Alex Dimofte"
-description: "Aspiring AI Researcher — MSc AI @ UZH. Personal homepage, research, and notes."
-url: "https://alxdmft.github.io"
+description: "Master Student — University of Zurich / ETH Zurich. Personal homepage, research, and notes."
+url: "https://alex-dmft.github.io"
 baseurl: ""
-repository: "alxdmft/alxdmft.github.io"
+repository: "alex-dmft/alex-dmft.github.io"
 palette: "profile1" # Options: "profile1" (default), "profile2", "kyoto"
 
 # Profile / Author info
 author:
   name: "Alex Dimofte"
-  role: "Aspiring AI Researcher"
-  affiliation: "MSc AI @ UZH"
+  role: "Master Student"
+  affiliation: "University of Zurich / ETH Zurich"
   avatar: "/assets/img/profile.jpg"
-  twitter: "https://x.com/" # Replace with your X profile URL or handle (leave "" to hide)
-  linkedin: "https://linkedin.com/in/" # Replace with your LinkedIn URL or username (leave "" to hide)
-  scholar: "https://scholar.google.com/" # Replace with your Google Scholar URL (leave "" to hide)
-  github: "https://github.com/alxdmft" # Your GitHub URL or username
+  twitter: "https://x.com/a_dimofte_" # Replace with your X profile URL or handle (leave "" to hide)
+  linkedin: "https://linkedin.com/in/alexdimofte" # Replace with your LinkedIn URL or username (leave "" to hide)
+  scholar: "https://scholar.google.com/citations?user=CN0i0C8AAAAJ&hl=en" # Replace with your Google Scholar URL (leave "" to hide)
+  github: "https://github.com/AlexDimofte19" # Your GitHub URL or username
   email: "" # Optional: e.g. "you@example.com"
 
 # Build settings (compatible with GitHub Pages native Jekyll 3.9 and Jekyll 4.x)
