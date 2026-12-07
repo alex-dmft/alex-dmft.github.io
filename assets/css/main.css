@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kyoto Paper Theme (Warm Chalk & Sumi Ink + Warm Jacket-Blue Links)
+   Kyoto Paper Theme (Light: Warm Chalk & Rust / Dark: Sumi Ink & Terracotta)
    ========================================================================== */
 
 :root,
@@ -13,9 +13,9 @@
   --accent: #b5543c;
   --accent-hover: #96422e;
   --accent-soft: rgba(181, 84, 60, 0.08);
-  --link: #2c4e70;
-  --link-hover: #1f3b57;
-  --link-soft: rgba(44, 78, 112, 0.09);
+  --link: #b5543c;
+  --link-hover: #96422e;
+  --link-soft: rgba(181, 84, 60, 0.08);
   --meta: #8a7f70;
   --border: #e6e2d8;
   --border-strong: #cfc9bc;
@@ -33,9 +33,9 @@
   --accent: #e07a5f;
   --accent-hover: #eb967f;
   --accent-soft: rgba(224, 122, 95, 0.13);
-  --link: #7da6cc;
-  --link-hover: #9bc0e2;
-  --link-soft: rgba(125, 166, 204, 0.14);
+  --link: #e07a5f;
+  --link-hover: #eb967f;
+  --link-soft: rgba(224, 122, 95, 0.13);
   --meta: #a39a8e;
   --border: #282520;
   --border-strong: #3b3730;
