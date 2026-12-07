@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Kyoto Paper Theme (Light: Warm Chalk & Rust / Dark: Sumi Ink & Terracotta)
+   Kyoto Paper + EB Garamond
+   Palettes: profile1 (default), profile2, kyoto (original terracotta)
    ========================================================================== */
 
 :root,
@@ -23,6 +24,7 @@
   --shadow-photo: 0 10px 28px rgba(28, 27, 24, 0.07);
 }
 
+/* Profile 1 (Default Dark) */
 [data-theme="dark"] {
   --bg: #131210;
   --surface: #1c1a17;
@@ -30,6 +32,32 @@
   --text: #eae6de;
   --text-secondary: #b7b1a6;
   --text-muted: #857f75;
+  --accent: #c8d7e9;
+  --accent-hover: #dfeaf7;
+  --accent-soft: rgba(200, 215, 233, 0.12);
+  --link: #736d66;
+  --link-hover: #a69f97;
+  --link-soft: rgba(115, 109, 102, 0.18);
+  --meta: #d0dff3;
+  --border: #282520;
+  --border-strong: #3b3730;
+  --code-bg: #1b1916;
+  --shadow-photo: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Profile 2 (Warm Umber Dark) */
+[data-palette="profile2"][data-theme="dark"] {
+  --accent: #8a604f;
+  --accent-hover: #a57764;
+  --accent-soft: rgba(138, 96, 79, 0.16);
+  --link: #8e6352;
+  --link-hover: #aa7a67;
+  --link-soft: rgba(142, 99, 82, 0.16);
+  --meta: #8e6352;
+}
+
+/* Kyoto Paper (Original Terracotta Dark) */
+[data-palette="kyoto"][data-theme="dark"] {
   --accent: #e07a5f;
   --accent-hover: #eb967f;
   --accent-soft: rgba(224, 122, 95, 0.13);
@@ -37,10 +65,6 @@
   --link-hover: #eb967f;
   --link-soft: rgba(224, 122, 95, 0.13);
   --meta: #a39a8e;
-  --border: #282520;
-  --border-strong: #3b3730;
-  --code-bg: #1b1916;
-  --shadow-photo: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 /* ==========================================================================
@@ -149,9 +173,9 @@ main.container {
   align-items: center;
   gap: 0.55rem;
   color: var(--text);
-  font-family: "Lora", Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
   font-weight: 500;
-  font-size: 1.06rem;
+  font-size: 1.2rem;
   letter-spacing: -0.01em;
 }
 
@@ -277,11 +301,11 @@ main.container {
 
 .hero-name {
   margin: 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: clamp(2.15rem, 4.2vw, 2.75rem);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(2.45rem, 4.6vw, 3.05rem);
   font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
@@ -342,18 +366,18 @@ main.container {
 
 .section-title {
   margin: 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.7rem;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.95rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .section-subtitle {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text-muted);
   font-style: italic;
-  font-family: "Lora", Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
 }
 
 .entry-list {
@@ -407,12 +431,12 @@ main.container {
 }
 
 .entry-title {
-  margin: 0.38rem 0 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.26rem;
+  margin: 0.35rem 0 0;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.44rem;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
 }
 
 .entry-title a {
@@ -514,18 +538,18 @@ main.container {
 
 .article-title {
   margin: 0.55rem 0 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 2.7rem);
   font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
 .article-subtitle {
   margin: 0.6rem 0 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.12rem;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.24rem;
   font-style: italic;
   color: var(--text-secondary);
 }
@@ -549,20 +573,20 @@ main.container {
 .prose h2,
 .prose h3,
 .prose h4 {
-  font-family: "Lora", Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
   font-weight: 500;
   color: var(--text);
-  letter-spacing: -0.015em;
-  line-height: 1.3;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
 }
 
 .prose h2 {
-  font-size: 1.48rem;
+  font-size: 1.65rem;
   margin: 2.25rem 0 0.85rem;
 }
 
 .prose h3 {
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   margin: 1.8rem 0 0.65rem;
 }
 

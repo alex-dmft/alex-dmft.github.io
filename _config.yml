@@ -4,6 +4,7 @@ description: "Aspiring AI Researcher — MSc AI @ UZH. Personal homepage, resear
 url: "https://alxdmft.github.io"
 baseurl: ""
 repository: "alxdmft/alxdmft.github.io"
+palette: "profile1" # Options: "profile1" (default), "profile2", "kyoto"
 
 # Profile / Author info
 author:
