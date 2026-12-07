@@ -1,0 +1,138 @@
+---
+layout: default
+---
+
+<section id="top" class="hero" aria-label="Introduction">
+  <div class="hero-content">
+    <h1 class="hero-name">{{ site.author.name }}</h1>
+    <p class="hero-role">{{ site.author.role }}</p>
+    <p class="hero-affiliation">{{ site.author.affiliation }}</p>
+
+    <div class="hero-bio prose">
+      {{ content }}
+    </div>
+
+    <div class="social-links" aria-label="Links">
+      {% if site.author.github and site.author.github != "" %}
+        <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {% endif %}
+      {% if site.author.scholar and site.author.scholar != "" %}
+        <a href="{{ site.author.scholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      {% endif %}
+      {% if site.author.linkedin and site.author.linkedin != "" %}
+        {% if site.author.linkedin contains "http" %}
+          <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        {% else %}
+          <a href="https://linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        {% endif %}
+      {% endif %}
+      {% if site.author.twitter and site.author.twitter != "" %}
+        <a href="https://x.com/{{ site.author.twitter }}" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+      {% endif %}
+      {% if site.author.email and site.author.email != "" %}
+        <a href="mailto:{{ site.author.email }}">Email</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-photo-wrap">
+    <img
+      src="{{ site.author.avatar | relative_url }}"
+      alt="{{ site.author.name }}"
+      class="hero-photo"
+      width="220"
+      height="260"
+    >
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="blog" class="content-section" aria-labelledby="blog-heading">
+  <div class="section-header">
+    <h2 id="blog-heading" class="section-title">Blog</h2>
+    <span class="section-subtitle">Notes, essays, and ideas</span>
+  </div>
+
+  {% assign blog_posts = site.pages | where: "section", "blog" | where_exp: "p", "p.date" | sort: "date" | reverse %}
+  {% if blog_posts.size > 0 %}
+    <ul class="entry-list">
+      {% for post in blog_posts %}
+        {% assign words = post.content | strip_html | number_of_words %}
+        {% assign mins = words | divided_by: 200 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        <li class="entry-item">
+          <div class="entry-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" | upcase }}</time>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>{{ mins }} MIN READ</span>
+          </div>
+          <h3 class="entry-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          </h3>
+          {% if post.summary %}
+            <p class="entry-summary">{{ post.summary | escape }}</p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No blog posts yet.</p>
+  {% endif %}
+</section>
+
+<hr class="section-divider">
+
+<section id="research" class="content-section" aria-labelledby="research-heading">
+  <div class="section-header">
+    <h2 id="research-heading" class="section-title">Research</h2>
+    <span class="section-subtitle">Projects, papers, and experiments</span>
+  </div>
+
+  {% assign research_items = site.pages | where: "section", "research" | where_exp: "p", "p.date" | sort: "date" | reverse %}
+  {% if research_items.size > 0 %}
+    <ul class="entry-list">
+      {% for item in research_items %}
+        <li class="entry-item">
+          <div class="entry-meta">
+            <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" | upcase }}</time>
+            {% if item.venue %}
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="entry-venue">{{ item.venue | escape }}</span>
+            {% endif %}
+          </div>
+          <h3 class="entry-title">
+            <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+          </h3>
+          {% if item.authors %}
+            <p class="entry-authors">{{ item.authors | escape }}</p>
+          {% endif %}
+          {% if item.summary %}
+            <p class="entry-summary">{{ item.summary | escape }}</p>
+          {% endif %}
+          <div class="entry-links">
+            <a href="{{ item.url | relative_url }}">Write-up</a>
+            {% if item.paper %}
+              <span class="link-sep" aria-hidden="true">/</span>
+              <a href="{{ item.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+            {% endif %}
+            {% if item.code %}
+              <span class="link-sep" aria-hidden="true">/</span>
+              <a href="{{ item.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+            {% endif %}
+            {% if item.slides %}
+              <span class="link-sep" aria-hidden="true">/</span>
+              <a href="{{ item.slides }}" target="_blank" rel="noopener noreferrer">Slides</a>
+            {% endif %}
+            {% if item.demo %}
+              <span class="link-sep" aria-hidden="true">/</span>
+              <a href="{{ item.demo }}" target="_blank" rel="noopener noreferrer">Demo</a>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No research entries yet.</p>
+  {% endif %}
+</section>

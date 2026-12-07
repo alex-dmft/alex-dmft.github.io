@@ -1,0 +1,50 @@
+# Site settings
+title: "Alex Dimofte"
+description: "Aspiring AI Researcher — MSc AI @ UZH. Personal homepage, research, and notes."
+url: "https://alxdmft.github.io"
+baseurl: ""
+repository: "alxdmft/alxdmft.github.io"
+
+# Profile / Author info
+author:
+  name: "Alex Dimofte"
+  role: "Aspiring AI Researcher"
+  affiliation: "MSc AI @ UZH"
+  avatar: "/assets/img/profile.svg" # Replace with /assets/img/profile.jpg once you add your photo
+  email: "" # e.g. "you@example.com"
+  github: "alxdmft"
+  scholar: "" # Full Google Scholar URL, e.g. "https://scholar.google.com/citations?user=..."
+  linkedin: "" # LinkedIn username or full URL
+  twitter: "" # X / Twitter handle (without @)
+
+# Build settings (compatible with GitHub Pages native Jekyll 3.9 and Jekyll 4.x)
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# Automatically turn markdown files in blog/ and research/ into clean URLs:
+#   blog/<name>.md      -> /blog/<name>/
+#   research/<name>.md  -> /research/<name>/
+defaults:
+  - scope:
+      path: "blog"
+      type: "pages"
+    values:
+      layout: "entry"
+      section: "blog"
+      permalink: /blog/:basename/
+  - scope:
+      path: "research"
+      type: "pages"
+    values:
+      layout: "entry"
+      section: "research"
+      permalink: /research/:basename/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - .gitignore
+  - scripts/

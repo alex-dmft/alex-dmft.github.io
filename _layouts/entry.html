@@ -1,0 +1,75 @@
+---
+layout: default
+---
+
+<article class="article">
+  <nav class="article-back" aria-label="Back navigation">
+    {% if page.section == "research" %}
+      <a href="{{ '/#research' | relative_url }}">&larr; Back to Research</a>
+    {% elsif page.section == "blog" %}
+      <a href="{{ '/#blog' | relative_url }}">&larr; Back to Blog</a>
+    {% else %}
+      <a href="{{ '/' | relative_url }}">&larr; Home</a>
+    {% endif %}
+  </nav>
+
+  <header class="article-header">
+    <div class="entry-meta">
+      {% if page.section %}
+        <span class="entry-tag">{{ page.section | upcase }}</span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+      {% endif %}
+      {% if page.date %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" | upcase }}</time>
+      {% endif %}
+      {% if page.section == "blog" %}
+        {% assign words = content | strip_html | number_of_words %}
+        {% assign mins = words | divided_by: 200 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>{{ mins }} MIN READ</span>
+      {% elsif page.venue %}
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="entry-venue">{{ page.venue }}</span>
+      {% endif %}
+    </div>
+
+    <h1 class="article-title">{{ page.title | escape }}</h1>
+
+    {% if page.subtitle %}
+      <p class="article-subtitle">{{ page.subtitle | escape }}</p>
+    {% endif %}
+
+    {% if page.authors %}
+      <p class="entry-authors article-authors">{{ page.authors | escape }}</p>
+    {% endif %}
+
+    {% if page.paper or page.code or page.slides or page.demo %}
+      <div class="entry-links article-links">
+        {% assign first = true %}
+        {% if page.paper %}
+          <a href="{{ page.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+          {% assign first = false %}
+        {% endif %}
+        {% if page.code %}
+          {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
+          <a href="{{ page.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+          {% assign first = false %}
+        {% endif %}
+        {% if page.slides %}
+          {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
+          <a href="{{ page.slides }}" target="_blank" rel="noopener noreferrer">Slides</a>
+          {% assign first = false %}
+        {% endif %}
+        {% if page.demo %}
+          {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
+          <a href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">Demo</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="article-body prose">
+    {{ content }}
+  </div>
+</article>
