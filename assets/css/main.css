@@ -1,39 +1,44 @@
 /* ==========================================================================
-   Kyoto Paper Theme (Light: Warm Chalk & Rust / Dark: Sumi Ink & Terracotta)
+   Kyoto Paper — Warm Jacket Blue & Auburn Copper Edition
+   (Primary accent: warm slate-blue from jacket; Warm accent: copper-auburn)
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
   --bg: #f8f7f4;
-  --surface: #efede7;
+  --surface: #efeee9;
   --header-bg: rgba(248, 247, 244, 0.9);
-  --text: #1c1b18;
-  --text-secondary: #524f47;
-  --text-muted: #827d73;
-  --accent: #b5543c;
-  --accent-hover: #96422e;
-  --accent-soft: rgba(181, 84, 60, 0.08);
-  --meta: #8a7f70;
-  --border: #e6e2d8;
-  --border-strong: #cfc9bc;
-  --code-bg: #efede6;
-  --shadow-photo: 0 10px 28px rgba(28, 27, 24, 0.07);
+  --text: #1b1c1f;
+  --text-secondary: #4c4f57;
+  --text-muted: #7c7f87;
+  --accent: #2c4e70;
+  --accent-hover: #1f3b57;
+  --accent-soft: rgba(44, 78, 112, 0.09);
+  --warm: #a84e33;
+  --warm-soft: rgba(168, 78, 51, 0.1);
+  --meta: #a84e33;
+  --border: #e5e3dc;
+  --border-strong: #ccc9bf;
+  --code-bg: #efeee8;
+  --shadow-photo: 0 10px 28px rgba(27, 28, 31, 0.08);
 }
 
 [data-theme="dark"] {
-  --bg: #131210;
-  --surface: #1c1a17;
-  --header-bg: rgba(19, 18, 16, 0.9);
-  --text: #eae6de;
-  --text-secondary: #b7b1a6;
-  --text-muted: #857f75;
-  --accent: #e07a5f;
-  --accent-hover: #eb967f;
-  --accent-soft: rgba(224, 122, 95, 0.13);
-  --meta: #a39a8e;
-  --border: #282520;
-  --border-strong: #3b3730;
-  --code-bg: #1b1916;
+  --bg: #121213;
+  --surface: #1b1c1e;
+  --header-bg: rgba(18, 18, 19, 0.9);
+  --text: #eae8e3;
+  --text-secondary: #b4b6bc;
+  --text-muted: #82858d;
+  --accent: #7da6cc;
+  --accent-hover: #9bc0e2;
+  --accent-soft: rgba(125, 166, 204, 0.14);
+  --warm: #d98362;
+  --warm-soft: rgba(217, 131, 98, 0.14);
+  --meta: #d98362;
+  --border: #27282c;
+  --border-strong: #3a3c42;
+  --code-bg: #1a1b1e;
   --shadow-photo: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
@@ -157,7 +162,7 @@ main.container {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--accent);
+  background-color: var(--warm);
   flex-shrink: 0;
 }
 
@@ -260,8 +265,8 @@ main.container {
 }
 
 .social-icons a:hover {
-  color: var(--accent-hover);
-  background-color: var(--accent-soft);
+  color: var(--warm);
+  background-color: var(--warm-soft);
   transform: translateY(-1px);
 }
 
@@ -583,7 +588,7 @@ main.container {
 .prose blockquote {
   margin: 1.5rem 0;
   padding: 0.25rem 0 0.25rem 1.15rem;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--warm);
   color: var(--text-secondary);
   font-style: italic;
 }
