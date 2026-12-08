@@ -141,30 +141,36 @@ layout: default
             <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
           </h3>
           {% if item.authors %}
-            <p class="entry-authors">{{ item.authors | escape }}</p>
+            <p class="entry-authors">{{ item.authors | escape | replace: "Alexandru Dimofte", "<strong>Alexandru Dimofte</strong>" }}</p>
           {% endif %}
-          {% if item.summary %}
+          {% if item.summary and item.summary != "" %}
             <p class="entry-summary">{{ item.summary | escape }}</p>
           {% endif %}
-          <div class="entry-links">
-            <a href="{{ item.url | relative_url }}">Write-up</a>
-            {% if item.paper %}
-              <span class="link-sep" aria-hidden="true">/</span>
+          {% capture entry_links_html %}
+            {% assign first = true %}
+            {% if item.paper and item.paper != "" %}
               <a href="{{ item.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+              {% assign first = false %}
             {% endif %}
-            {% if item.code %}
-              <span class="link-sep" aria-hidden="true">/</span>
+            {% if item.code and item.code != "" %}
+              {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
               <a href="{{ item.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+              {% assign first = false %}
             {% endif %}
-            {% if item.slides %}
-              <span class="link-sep" aria-hidden="true">/</span>
+            {% if item.slides and item.slides != "" %}
+              {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
               <a href="{{ item.slides }}" target="_blank" rel="noopener noreferrer">Slides</a>
+              {% assign first = false %}
             {% endif %}
-            {% if item.demo %}
-              <span class="link-sep" aria-hidden="true">/</span>
+            {% if item.demo and item.demo != "" %}
+              {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
               <a href="{{ item.demo }}" target="_blank" rel="noopener noreferrer">Demo</a>
             {% endif %}
-          </div>
+          {% endcapture %}
+          {% assign entry_links_trimmed = entry_links_html | strip %}
+          {% if entry_links_trimmed != "" %}
+            <div class="entry-links">{{ entry_links_trimmed }}</div>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>

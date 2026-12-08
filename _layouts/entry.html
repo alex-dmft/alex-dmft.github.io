@@ -41,31 +41,33 @@ layout: default
     {% endif %}
 
     {% if page.authors %}
-      <p class="entry-authors article-authors">{{ page.authors | escape }}</p>
+      <p class="entry-authors article-authors">{{ page.authors | escape | replace: "Alexandru Dimofte", "<strong>Alexandru Dimofte</strong>" }}</p>
     {% endif %}
 
-    {% if page.paper or page.code or page.slides or page.demo %}
-      <div class="entry-links article-links">
-        {% assign first = true %}
-        {% if page.paper %}
-          <a href="{{ page.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
-          {% assign first = false %}
-        {% endif %}
-        {% if page.code %}
-          {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
-          <a href="{{ page.code }}" target="_blank" rel="noopener noreferrer">Code</a>
-          {% assign first = false %}
-        {% endif %}
-        {% if page.slides %}
-          {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
-          <a href="{{ page.slides }}" target="_blank" rel="noopener noreferrer">Slides</a>
-          {% assign first = false %}
-        {% endif %}
-        {% if page.demo %}
-          {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
-          <a href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">Demo</a>
-        {% endif %}
-      </div>
+    {% capture article_links_html %}
+      {% assign first = true %}
+      {% if page.paper and page.paper != "" %}
+        <a href="{{ page.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+        {% assign first = false %}
+      {% endif %}
+      {% if page.code and page.code != "" %}
+        {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
+        <a href="{{ page.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+        {% assign first = false %}
+      {% endif %}
+      {% if page.slides and page.slides != "" %}
+        {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
+        <a href="{{ page.slides }}" target="_blank" rel="noopener noreferrer">Slides</a>
+        {% assign first = false %}
+      {% endif %}
+      {% if page.demo and page.demo != "" %}
+        {% unless first %}<span class="link-sep" aria-hidden="true">/</span>{% endunless %}
+        <a href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">Demo</a>
+      {% endif %}
+    {% endcapture %}
+    {% assign article_links_trimmed = article_links_html | strip %}
+    {% if article_links_trimmed != "" %}
+      <div class="entry-links article-links">{{ article_links_trimmed }}</div>
     {% endif %}
   </header>
 
