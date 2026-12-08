@@ -8,10 +8,10 @@ paper: "https://ieeexplore.ieee.org/document/11174397"
 math: true
 ---
 
-Foundation models have transformed language and vision, yet brain signals have remained stubbornly hard to crack: most EEG foundation models scale into hundreds of millions of parameters, rely on private datasets, and still struggle to capture the true structure of neural recordings.
-
 ## The Semester Project
-When Glenn Anta Bucagu and I began working on this direction with (then postdoc, now professor) Yawei Li, (then PhD student, now postdoc) Thorir Mar Ingolfsson, and Xiaying Wang, we were starting largely from a blank slate. working through a long series of ablations to understand what actually makes self-supervised EEG modeling work without throwing massive compute at the problem.
+Foundation models have transformed language and vision, yet brain signals have remained stubbornly difficult to crack.
+
+When Glenn Anta Bucagu and I began working on this direction with (then postdoc, now professor) [Yawei Li](https://ofsoundof.github.io/), (then PhD student, now postdoc) Thorir Mar Ingolfsson, and Xiaying Wang, we were starting largely from a blank slate, working through a long series of ablations to understand what actually makes self-supervised EEG modeling work without just throwing massive amounts of compute at the problem.
 
 That work led to **CEReBrO** (*Compact Encoder for Representations of Brain Oscillations*), a family of compact, open, self-supervised EEG foundation models ranging from 3.6M to 85M parameters.
 
@@ -65,4 +65,4 @@ Finally, on the 16th of November 2026, Glenn sent me the following message:
 
 After a long and arduous road, CEReBrO is now published in *IEEE Journal of Biomedical and Health Informatics*! Rightly so, Glenn and Thorir are now first authors after pushing for so long on this paper. I'm incredibly proud of them and grateful to have been part of the early stages of this project.
 
-[Read the full paper here](https://ieeexplore.ieee.org/document/11174397).
+[Read the full paper here](https://ieeexplore.ieee.org/document/11814071).
