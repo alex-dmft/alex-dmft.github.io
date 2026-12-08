@@ -2,7 +2,7 @@
 title: "Plato's Probe: Towards Transferable Interpretability and Consensus Spaces"
 date: 2026-12-07
 venue: "In Progress"
-authors: "Alex Dimofte"
+authors: "Alexandru Dimofte"
 summary: ""
 code: ""
 math: true
