@@ -9,6 +9,7 @@ Personal homepage built with plain Jekyll for GitHub Pages.
 - `blog/*.md` — Blog posts (automatically published at `/blog/<filename>/`)
 - `research/*.md` — Research write-ups (automatically published at `/research/<filename>/`)
 - `assets/img/` — Put your portrait photo here (e.g. `profile.jpg`) and update `author.avatar` in `_config.yml`
+- `assets/cv.pdf` — Put your CV PDF here (configured via `author.cv` in `_config.yml`)
 
 ## Adding a New Blog Post
 

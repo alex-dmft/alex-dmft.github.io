@@ -17,6 +17,7 @@ author:
   scholar: "https://scholar.google.com/citations?user=CN0i0C8AAAAJ&hl=en" # Replace with your Google Scholar URL (leave "" to hide)
   github: "https://github.com/AlexDimofte19" # Your GitHub URL or username
   email: "" # Optional: e.g. "you@example.com"
+  cv: "/assets/cv.pdf" # Path to your CV PDF (leave "" to hide)
 
 # Build settings (compatible with GitHub Pages native Jekyll 3.9 and Jekyll 4.x)
 markdown: kramdown
