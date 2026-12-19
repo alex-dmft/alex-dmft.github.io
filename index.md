@@ -12,4 +12,4 @@ My interests outside AI Safety span a wide array of subjects. Growing up, I was 
 
 Previously obtained a BSc in Artificial Intelligence at [University of Groningen](https://www.rug.nl/), held a full-time Data Scientist position, conducted researched on brain signals foundation models, and carried out freelance work. At the moment I work part-time as a Computer Vision Research Assistant at [Align Technology](https://www.aligntech.com/).
 
-🚀 Want to collaborate? Please reach out! I am actively seeking new opportunities. 
+🚀 **Want to collaborate? Please reach out! I am actively seeking new opportunities.** 
