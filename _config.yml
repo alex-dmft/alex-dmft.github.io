@@ -1,7 +1,7 @@
 # Site settings
 title: "Alex Dimofte"
 description: "Master Student — University of Zurich / ETH Zurich. Personal homepage, research, and notes."
-url: "https://alex-dmft.github.io"
+url: "https://alexdimofte.com"
 baseurl: ""
 repository: "alex-dmft/alex-dmft.github.io"
 palette: "profile1" # Options: "profile1" (default), "profile2", "kyoto"
