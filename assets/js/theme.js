@@ -10,7 +10,7 @@
   }
 
   // Highlight active section nav link while scrolling on the homepage
-  var sections = Array.prototype.slice.call(document.querySelectorAll("section[id='blog'], section[id='research']"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[id='blog'], section[id='news'], section[id='research']"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav .nav-link"));
 
   if (sections.length > 0 && "IntersectionObserver" in window) {
@@ -45,5 +45,21 @@
       },
       { passive: true }
     );
+  }
+  // Open all external links in a new tab while keeping internal links in the same tab
+  var links = document.querySelectorAll("a[href]");
+  for (var i = 0; i < links.length; i++) {
+    var link = links[i];
+    if (
+      (link.protocol === "http:" || link.protocol === "https:") &&
+      link.hostname &&
+      link.hostname !== window.location.hostname
+    ) {
+      link.setAttribute("target", "_blank");
+      var rel = (link.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+      if (rel.indexOf("noopener") === -1) rel.push("noopener");
+      if (rel.indexOf("noreferrer") === -1) rel.push("noreferrer");
+      link.setAttribute("rel", rel.join(" "));
+    }
   }
 })();

@@ -2,8 +2,9 @@
 layout: default
 ---
 
-<section id="top" class="hero" aria-label="Introduction">
-  <div class="hero-profile">
+<section id="top" class="hero-band" aria-label="Introduction">
+  <div class="hero">
+    <div class="hero-profile">
     <img
       src="{{ site.author.avatar | relative_url }}"
       alt="{{ site.author.name | escape }}"
@@ -80,42 +81,64 @@ layout: default
       {{ content }}
     </div>
   </div>
+  </div>
 </section>
 
-<hr class="section-divider">
+<div class="container home-sections">
 
+{% assign blog_posts = site.pages | where: "section", "blog" | where_exp: "p", "p.date" | where_exp: "p", "p.published != false" | sort: "date" | reverse %}
+{% if blog_posts.size > 0 %}
 <section id="blog" class="content-section" aria-labelledby="blog-heading">
   <div class="section-header">
     <h2 id="blog-heading" class="section-title">Blog</h2>
     <span class="section-subtitle">Notes, essays, and ideas</span>
   </div>
 
-  {% assign blog_posts = site.pages | where: "section", "blog" | where_exp: "p", "p.date" | sort: "date" | reverse %}
-  {% if blog_posts.size > 0 %}
-    <ul class="entry-list">
-      {% for post in blog_posts %}
-        {% assign words = post.content | strip_html | number_of_words %}
-        {% assign mins = words | divided_by: 200 %}
-        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-        <li class="entry-item">
-          <div class="entry-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" | upcase }}</time>
-            <span class="meta-dot" aria-hidden="true">·</span>
-            <span>{{ mins }} MIN READ</span>
-          </div>
-          <h3 class="entry-title">
-            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          </h3>
-          {% if post.summary %}
-            <p class="entry-summary">{{ post.summary | escape }}</p>
-          {% endif %}
+  <ul class="entry-list">
+    {% for post in blog_posts %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      {% assign mins = words | divided_by: 200 %}
+      {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+      <li class="entry-item">
+        <div class="entry-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" | upcase }}</time>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ mins }} MIN READ</span>
+        </div>
+        <h3 class="entry-title">
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </h3>
+        {% if post.summary %}
+          <p class="entry-summary">{{ post.summary | escape }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<hr class="section-divider">
+{% endif %}
+
+{% if site.data.news and site.data.news.size > 0 %}
+<section id="news" class="content-section news-section" aria-labelledby="news-heading">
+  <div class="section-header">
+    <h2 id="news-heading" class="section-title">News</h2>
+    <span class="section-subtitle">Recent updates and milestones</span>
+  </div>
+
+  {% assign news_items = site.data.news | sort: "date" | reverse %}
+  <div class="news-scroll" tabindex="0" role="region" aria-label="News updates">
+    <ul class="news-list">
+      {% for item in news_items %}
+        <li class="news-item">
+          <time class="news-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" | upcase }}</time>
+          <div class="news-text">{{ item.text | markdownify }}</div>
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty-state">No blog posts yet.</p>
-  {% endif %}
+  </div>
 </section>
+{% endif %}
 
 <hr class="section-divider">
 
@@ -178,3 +201,4 @@ layout: default
     <p class="empty-state">No research entries yet.</p>
   {% endif %}
 </section>
+</div>

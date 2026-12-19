@@ -20,7 +20,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   {% if page.math %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -32,11 +32,17 @@
 <body>
   {% include header.html %}
 
-  <main class="container">
-    {{ content }}
-  </main>
+  {% if page.layout == "home" %}
+    <main class="home-main">
+      {{ content }}
+    </main>
+  {% else %}
+    <main class="container">
+      {{ content }}
+    </main>
+  {% endif %}
 
   {% include footer.html %}
-  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

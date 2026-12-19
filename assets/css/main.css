@@ -146,6 +146,15 @@ main.container {
   padding-bottom: 5rem;
 }
 
+main.home-main {
+  flex: 1;
+}
+
+.home-sections {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
 /* ==========================================================================
    Header & Navigation
    ========================================================================== */
@@ -244,12 +253,25 @@ main.container {
    Hero / Bio Section (Larger Circular Left Photo + Icons Underneath + Wide Bio)
    ========================================================================== */
 
-.hero {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 3.5rem;
-  align-items: start;
+.hero-band {
+  width: 100%;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 0 4.25rem;
   scroll-margin-top: 5.5rem;
+}
+
+.hero {
+  width: 100%;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 3.25rem;
+  align-items: start;
 }
 
 .hero-profile {
@@ -514,6 +536,101 @@ main.container {
 }
 
 /* ==========================================================================
+   News Section (Scrollable Editorial Timeline — Non-clickable items)
+   ========================================================================== */
+
+.news-section {
+  margin-top: 0;
+}
+
+.news-scroll {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.75rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.news-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.news-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+.news-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.4rem 1.4rem;
+  align-items: baseline;
+  padding: 1.05rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-item:last-child {
+  border-bottom: 0;
+}
+
+.news-date {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--meta);
+  white-space: nowrap;
+}
+
+.news-text {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.news-text p {
+  margin: 0;
+}
+
+.news-text strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.news-text a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.news-text a:hover {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+
+/* ==========================================================================
    Individual Entry Page (Blog Posts & Research Write-ups)
    ========================================================================== */
 
@@ -741,14 +858,21 @@ main.container {
     padding-right: 1.35rem;
   }
 
-  main.container {
+  main.container,
+  .home-sections {
     padding-top: 2.5rem;
     padding-bottom: 3.5rem;
+  }
+
+  .hero-band {
+    padding: 2.5rem 0 2.75rem;
   }
 
   .hero {
     grid-template-columns: 1fr;
     gap: 2rem;
+    padding-left: 1.35rem;
+    padding-right: 1.35rem;
   }
 
   .hero-profile {
@@ -768,6 +892,11 @@ main.container {
 
   .section-divider {
     margin: 2.75rem 0;
+  }
+
+  .news-item {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 
   .footer-right {

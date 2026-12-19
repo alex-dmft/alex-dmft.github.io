@@ -4,16 +4,12 @@ title: "Alex Dimofte"
 ---
 
 Hello there! 👋 Welcome to my personal corner of the internet.
+Currently in the final stage of my Master's in AI at the [University of Zurich](https://www.uzh.ch/), writing my thesis with joint supervision from [Professor Andreas Krause's group](https://las.inf.ethz.ch/) and [Professor Florian Tramer's group](https://spylab.ai/) at [ETH Zurich](https://ethz.ch/).
 
-I am currently in the final stage of my Master's in AI at the [University of Zurich](https://www.uzh.ch/), writing my thesis with joint supervision from [Professor Andreas Krause's group](https://las.inf.ethz.ch/) and [Professor Florian Tramer's group](https://spylab.ai/) at [ETH Zurich](https://ethz.ch/).
+I believe ensuring AI systems are safe and serve humanity may be the most important problem of our time, and I'm trying to do my part in it. Through my MSc thesis I am working on advancing the science of AI alignment, and the methods we have for uncovering a model's goals. 
 
-My thesis investigates the question of whether we can meaningfully attribute intention and/or identity to modern LLMs. Of course at first glance, the answer may be "yes of course", but the deeper you go into it the more complicated it becomes. I believe this effort can aid in the development of a robust science of AI Alignment and practical interpretability. Whether or not I will be successful in providing a meaningful insight remains to be seen.
- 
-Here I will share my research progress, occasional notes, and other things I find interesting :)
+My interests outside AI Safety span a wide array of subjects. Growing up, I was simultaneously drawn to the enchanting beauty of the universe, the mysterious complexity of the brain, and the unprecedented potential of AI to benefit science and humanity (with an equally unprecedented potential of harm). I also dance salsa, love hiking, and enjoy challenging conversations.
 
-<!-- 
-To say I am psyched to be writing my thesis in AI Safety is an understatement, but also a tad bit strange. My colleagues are welcoming yet busy, my supervisors are inspiring yet rightfully critical, my friends are not sure when I am depressed or happy, and my parents are quite convinced I am fighting the terminator -- their perception of AI Safety.
+Previously obtained a BSc in Artificial Intelligence at [University of Groningen](https://www.rug.nl/), held a full-time Data Scientist position, conducted researched on brain signals foundation models, and carried out freelance work. At the moment I work part-time as a Computer Vision Research Assistant at [Align Technology](https://www.aligntech.com/).
 
-Nevertheless, I strongly believe AI should be built safely so that it can serve humanity, rather than harm it -- not controversial I hope -- but accelerating on the current path without responsible alignment research may lead to less than ideal outcomes. -->
-<!-- 
-I will use this place to share my research projects, occasional notes, and  -->
+🚀 Want to collaborate? Please reach out! I am actively seeking new opportunities. 

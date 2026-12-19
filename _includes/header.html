@@ -6,7 +6,13 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a class="nav-link" href="{% if page.url == '/' %}#blog{% else %}{{ '/#blog' | relative_url }}{% endif %}">Blog</a>
+      {% assign nav_blog_posts = site.pages | where: "section", "blog" | where_exp: "p", "p.date" | where_exp: "p", "p.published != false" %}
+      {% if nav_blog_posts.size > 0 %}
+        <a class="nav-link" href="{% if page.url == '/' %}#blog{% else %}{{ '/#blog' | relative_url }}{% endif %}">Blog</a>
+      {% endif %}
+      {% if site.data.news and site.data.news.size > 0 %}
+        <a class="nav-link" href="{% if page.url == '/' %}#news{% else %}{{ '/#news' | relative_url }}{% endif %}">News</a>
+      {% endif %}
       <a class="nav-link" href="{% if page.url == '/' %}#research{% else %}{{ '/#research' | relative_url }}{% endif %}">Research</a>
       {% if site.author.cv and site.author.cv != "" %}
         <a class="nav-link" href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener noreferrer">CV</a>
